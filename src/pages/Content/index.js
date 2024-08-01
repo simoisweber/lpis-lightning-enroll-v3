@@ -1,6 +1,20 @@
-import { printLine } from './modules/print';
+import { scheduleRegistrationButton } from './modules/scheduleRegistration';
+import { findTable, getForms, getButton } from "./modules/parser"
 
-console.log('Content script works!');
-console.log('Must reload extension for modifications to take effect.');
+console.log('Injecting Content Script');
 
-printLine("Using the 'printLine' function from the Print Module");
+// find and edit all rows
+const table = findTable()
+if (table) {
+    const forms = getForms(table)
+    for (let i = 0; i < forms.length; i++) {
+        const form = forms[i]
+        const button = getButton(form)
+
+        // replace button with the schedule registration button
+        button.style.display = "none"
+        form.append(scheduleRegistrationButton(false))
+
+    }
+}
+
