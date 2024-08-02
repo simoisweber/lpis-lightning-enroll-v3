@@ -1,5 +1,4 @@
 import popupHtml from '../popup.html'
-import img from '../../../assets/img/logo.svg'
 
 export const showPopup = (popup, element) => {
     const rect = element.getBoundingClientRect();
@@ -24,6 +23,6 @@ export const createPopup = () => {
 
 const createIcon = () => {
     const icon = document.createElement('img');
-    icon.src = img;
+    icon.src = chrome.runtime.getURL("icon-32.png");
     return icon;
 }

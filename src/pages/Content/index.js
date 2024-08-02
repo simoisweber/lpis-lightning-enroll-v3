@@ -1,5 +1,5 @@
 import { createPopup, showPopup, hidePopup } from './modules/popup';
-import { findTable, getForms } from "./modules/parser"
+import { findTable, getForms } from "./modules/parser";
 
 console.log('Injecting Content Script');
 

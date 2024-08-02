@@ -58,3 +58,10 @@
 .plan-button:hover {
     background-color: #0056b3;
 }
+
+#icon-container img {
+    display: block;
+    /* Ensure image is not hidden */
+    max-width: 100%;
+    /* Ensure image scales correctly */
+}
