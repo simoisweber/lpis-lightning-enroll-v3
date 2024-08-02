@@ -16,9 +16,7 @@
   "content_scripts": [
     {
       "matches": [
-        "http://*/*",
-        "https://*/*",
-        "<all_urls>"
+        "https://lpis.wu.ac.at/kdcs/*/DLVO?*"
       ],
       "js": [
         "contentScript.bundle.js"
