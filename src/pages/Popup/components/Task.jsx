@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import './Task.css';
 
-const Task = ({ name, subject, start }) => {
+const Task = ({ id, tutors, subject, registrationDate }) => {
     const [timeRemaining, setTimeRemaining] = useState('');
     const [isWarning, setIsWarning] = useState(false);
 
     useEffect(() => {
         const calculateTimeRemaining = () => {
             const now = new Date();
-            const startTime = new Date(start);
+            const startTime = new Date(registrationDate);
             const difference = startTime - now;
 
             if (difference > 0) {
@@ -31,12 +31,12 @@ const Task = ({ name, subject, start }) => {
         const interval = setInterval(calculateTimeRemaining, 1000);
 
         return () => clearInterval(interval);
-    }, [start]);
+    }, [registrationDate]);
 
     return (
         <div className="task">
             <div className='task-description'>
-                <div className="task-name">{name}</div>
+                <div className="task-name">{tutors}</div>
                 <div className='task-subject'>{subject}</div>
             </div>
             <div className={`task-timer ${isWarning ? 'warning' : ''}`}>{timeRemaining}</div>
