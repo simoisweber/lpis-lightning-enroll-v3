@@ -1,7 +1,13 @@
 export const addRegistration = (data) => {
-    console.log("Adding Registration")
+    chrome.runtime.sendMessage({
+        type: "addRegistration",
+        data: data
+    })
 }
 
 export const removeRegistration = (data) => {
-    console.log("Removing Registration")
+    chrome.runtime.sendMessage({
+        type: "removeRegistration",
+        data: data
+    })
 }
