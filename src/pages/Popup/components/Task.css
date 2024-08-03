@@ -2,12 +2,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: rgb(200, 200, 200);
+    background-color: rgb(240, 240, 240);
     /* Mostly transparent */
     padding: 10px 15px;
     margin-bottom: 10px;
     border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     width: 100%;
     box-sizing: border-box;
     /* Ensure padding is included in the width */
@@ -32,5 +31,9 @@
 
 .task-timer {
     font-size: 1.2em;
-    color: #6200ea;
+    color: #555;
+}
+
+.task-timer.warning {
+    color: rgb(230, 188, 1);
 }
