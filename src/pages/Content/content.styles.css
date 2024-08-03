@@ -1,59 +1,12 @@
-.popup {
-    position: absolute;
-    display: none;
-    z-index: 1000;
-    max-width: 400px;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-.popup::after {
-    content: "";
-    position: absolute;
-    right: 100%;
-    top: 25%;
-    margin-top: -5px;
-    border-width: 5px;
-    border-style: solid;
-    border-color: transparent #ffffff transparent transparent;
-}
-
-.description p {
-    font-size: 18px;
-    line-height: 1.6;
-    color: #566a70;
-    font-weight: 500;
-    font-family: 'Arial', sans-serif;
-    text-align: justify;
-    letter-spacing: 0.3px;
-}
-
-/* Button container styling */
-.button-container {
-    text-align: center;
-}
-
-/* Button styling */
-.plan-button {
-    background-color: #0b80a7;
-    color: #fff;
+.icon-button {
+    background: none;
     border: none;
-    padding: 10px 20px;
-    font-size: 16px;
-    border-radius: 5px;
     cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.plan-button:hover {
-    background-color: #095e7a;
-}
-
-#icon-container img {
-    display: block;
-    /* Ensure image is not hidden */
+    padding: 0;
     max-width: 100%;
-    /* Ensure image scales correctly */
+}
+
+.icon-button img {
+    width: 32px;
+    height: 32px;
 }

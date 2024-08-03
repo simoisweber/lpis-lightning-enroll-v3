@@ -1,4 +1,4 @@
-import { createPopup, showPopup, hidePopup, createIcon } from './modules/popup';
+import { createAddRemoveButton } from "./modules/button"
 import { findTable, getForms, getRows } from "./modules/parser";
 
 console.log('Injecting Content Script');
@@ -8,14 +8,9 @@ const table = findTable()
 if (table) {
     const rows = getRows(table);
     for (let i = 0; i < rows.length; i++) {
-        const popup = createPopup();
-        const icon = document.createElement("td");
-        icon.appendChild(createIcon());
-        rows[i].appendChild(icon);
-        icon.addEventListener("mouseenter", () => showPopup(popup, icon))
-        icon.addEventListener("mouseleave", () => hidePopup(popup))
-        popup.addEventListener("mouseenter", () => showPopup(popup, icon))
-        popup.addEventListener("mouseleave", () => hidePopup(popup))
+        const cell = document.createElement("td");
+        cell.appendChild(createAddRemoveButton());
+        rows[i].appendChild(cell);
 
     }
 }
