@@ -1,4 +1,4 @@
-export const createAddRemoveButton = () => {
+export const createAddRemoveButton = (add, remove) => {
     // Create button element
     const button = document.createElement('button');
     button.className = 'icon-button';
@@ -29,10 +29,12 @@ export const createAddRemoveButton = () => {
                 img.src = chrome.runtime.getURL("remove-32.png");
                 img.alt = 'Remove icon';
                 button.title = 'Anmeldung entfernen';
+                add()
             } else {
                 img.src = chrome.runtime.getURL("add-32.png");
                 img.alt = 'Add icon';
                 button.title = 'Anmeldung planen';
+                remove()
             }
         }
     });

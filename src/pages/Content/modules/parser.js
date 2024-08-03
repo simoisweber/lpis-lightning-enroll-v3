@@ -15,3 +15,7 @@ export const getRows = (table) => {
 export const getButton = (form) => {
     return form.querySelector("input[type=submit]")
 }
+
+export const parseRow = (row) => {
+    return {};
+}
