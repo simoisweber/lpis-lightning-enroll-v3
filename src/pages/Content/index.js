@@ -4,7 +4,7 @@ import { addRegistration, removeRegistration } from "./modules/scheduleRegistrat
 
 console.log('Injecting Content Script');
 
-// find and add a popup to all anmelden buttons
+
 const table = findTable()
 if (table) {
     const rows = getRows(table);
@@ -16,5 +16,14 @@ if (table) {
         row.appendChild(cell);
 
     }
+
+    // remove all running tasks before leaving page
+    window.addEventListener('beforeunload', (event) => {
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const data = parseRow(row);
+            removeRegistration(data);
+        }
+    });
 }
 
