@@ -1,0 +1,10 @@
+.task-list {
+    width: 100%;
+    /* Utilize full width */
+    max-width: 100%;
+    /* Ensure it doesn't exceed the container width */
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 10px;
+    /* Ensure padding is included in the width */
+}

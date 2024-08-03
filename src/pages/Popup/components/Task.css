@@ -1,0 +1,36 @@
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(200, 200, 200);
+    /* Mostly transparent */
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+    /* Ensure padding is included in the width */
+}
+
+.task-description {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.task-name {
+    font-size: 1em;
+    font-weight: 600;
+    /* Slightly bold */
+}
+
+.task-subject {
+    font-size: 0.8em;
+    color: #555;
+}
+
+.task-timer {
+    font-size: 1.2em;
+    color: #6200ea;
+}
