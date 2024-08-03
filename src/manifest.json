@@ -3,6 +3,9 @@
   "name": "LPIS Lightning Enroll V3",
   "description": "A browser extension for lightning fast enrollment on lpis",
   "options_page": "options.html",
+  "permissions": [
+    "storage"
+  ],
   "background": {
     "service_worker": "background.bundle.js"
   },
