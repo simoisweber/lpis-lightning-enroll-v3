@@ -19,15 +19,21 @@ export const createAddRemoveButton = () => {
 
     // Handle button click
     button.addEventListener('click', () => {
-        isToggled = !isToggled;
-        if (isToggled) {
-            img.src = chrome.runtime.getURL("remove-32.png");
-            img.alt = 'Remove icon';
-            button.title = 'Anmeldung entfernen';
-        } else {
-            img.src = chrome.runtime.getURL("add-32.png");
-            img.alt = 'Add icon';
-            button.title = 'Anmeldung planen';
+        const confirmMessage = isToggled
+            ? 'Möchten Sie die automatische Anmeldung mit LPIS Lightning Enroll wirklich abbrechen?'
+            : 'Anmeldung mit LPIS Lightning Enroll planen?';
+
+        if (confirm(confirmMessage)) {   // global browser function to get the return value of the popup
+            isToggled = !isToggled;
+            if (isToggled) {
+                img.src = chrome.runtime.getURL("remove-32.png");
+                img.alt = 'Remove icon';
+                button.title = 'Anmeldung entfernen';
+            } else {
+                img.src = chrome.runtime.getURL("add-32.png");
+                img.alt = 'Add icon';
+                button.title = 'Anmeldung planen';
+            }
         }
     });
     return button;
