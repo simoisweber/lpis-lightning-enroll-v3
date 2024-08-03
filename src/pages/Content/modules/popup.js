@@ -23,6 +23,6 @@ export const createPopup = () => {
 
 export const createIcon = () => {
     const icon = document.createElement('img');
-    icon.src = chrome.runtime.getURL("icon-32.png");
+    icon.src = chrome.runtime.getURL("add-32.png");
     return icon;
 }
