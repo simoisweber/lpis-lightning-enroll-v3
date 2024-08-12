@@ -1,3 +1,6 @@
+import { createRefreshRequest, createRegistrationRequest } from "./requests";
+import { registrationParser } from "./registration";
+
 export const refreshTimer = () => {
     let registrations = [];
     let refreshInterval;
@@ -25,8 +28,28 @@ export const refreshTimer = () => {
         const interval = determineRefreshInterval();
         console.log(`Refreshing the page in ${interval / 1000} seconds...`);
         refreshInterval = setTimeout(() => {
-            console.log("Refreshing Page")   // todo: replace with custom refresh call
-            // todo: check for each running registration (starting with the next if the registration has opened)
+            const request = createRefreshRequest()
+            fetch(request)
+                .then((res => res.text()))
+                .then((html) => {
+                    console.debug("Parsing Page")
+                    // check if any registrations are open
+                    const registrationIds = registrations.map(reg => reg.id);
+                    registrationParser(
+                        html,
+                        registrationIds,
+                        (form) => {
+                            console.log("Attempting to registrate")
+                            const request = createRegistrationRequest(form);
+                            fetch(request).then((res) => {
+                                console.log("Registered");
+                            }
+                            )
+                        }
+
+                    )
+
+                });
             refreshPage();
         }, interval);
     };
