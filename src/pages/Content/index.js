@@ -27,10 +27,3 @@ if (table) {
     });
 }
 
-// remove the 10 minute inactivity limit
-var metaElement = document.querySelector('meta[http-equiv="refresh"]');
-if (metaElement) {
-    metaElement.remove()
-    console.log("Removed 10 minute inactivity limit")
-}
-
