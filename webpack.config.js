@@ -141,8 +141,8 @@ var options = {
     new CopyWebpackPlugin({
       patterns: [
         {
-          from: 'src/manifest.json',
-          to: path.join(__dirname, 'build'),
+          from: isDevelopment ? 'src/manifest.dev.json' : 'src/manifest.prod.json',
+          to: path.join(__dirname, 'build/manifest.json'),
           force: true,
           transform: function (content, path) {
             // generates the manifest file using the package.json informations
