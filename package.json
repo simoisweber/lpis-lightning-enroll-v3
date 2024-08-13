@@ -2,7 +2,6 @@
   "name": "lpis-lightning-enroll_v3",
   "version": "5.0.4",
   "description": "A browser extension for lightning fast enrollment on lpis",
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/simoisweber/lpis-lightning-enroll_v3"

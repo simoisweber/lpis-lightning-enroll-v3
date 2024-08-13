@@ -4,8 +4,7 @@
   "description": "A browser extension for lightning fast enrollment on lpis",
   "options_page": "options.html",
   "permissions": [
-    "storage",
-    "http://127.0.0.1:5000/*"
+    "storage"
   ],
   "background": {
     "service_worker": "background.bundle.js"
