@@ -8,6 +8,7 @@ var webpack = require('webpack'),
 var { CleanWebpackPlugin } = require('clean-webpack-plugin');
 var ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
 var ReactRefreshTypeScript = require('react-refresh-typescript');
+var WebpackObfuscator = require('webpack-obfuscator');
 
 const ASSET_PATH = process.env.ASSET_PATH || '/';
 
@@ -225,6 +226,17 @@ var options = {
       chunks: ['panel'],
       cache: false,
     }),
+    // Add Webpack Obfuscator plugin conditionally for production
+    !isDevelopment && new WebpackObfuscator({
+      rotateStringArray: false,       // Avoids issues with dynamic string handling
+      stringArray: false,             // No string array obfuscation, keeping strings as-is
+      stringArrayEncoding: ["base64"],     // No string encoding, avoiding any transformation of strings
+      stringArrayThreshold: 0,        // Disables string array obfuscation, leaving all strings untouched
+      controlFlowFlattening: false,   // Keeps the original control flow of functions intact
+      deadCodeInjection: false,       // No dead code injection, preventing the addition of unnecessary code
+      disableConsoleOutput: false,    // Keeps console outputs, useful for debugging and logging
+    }),
+
   ].filter(Boolean),
   infrastructureLogging: {
     level: 'info',
