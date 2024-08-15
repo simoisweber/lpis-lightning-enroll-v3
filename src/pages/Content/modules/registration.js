@@ -1,10 +1,9 @@
 const htmlparser2 = require('htmlparser2');
 
-export const registrationParser = (html, registrationIds, onOpenRegistration) => {
+export const registrationParser = (registrationIds, onOpenRegistration) => {
     let currentForm = null;
 
-    new htmlparser2.Parser({
-        html,
+    return new htmlparser2.Parser({
         onopentag(tagname, attributes) {
             if (tagname === "form" && attributes.action === "SPAN") {
                 // parse form and trigger onOpenRegistration
@@ -34,15 +33,16 @@ export const registrationParser = (html, registrationIds, onOpenRegistration) =>
         },
         onclosetag(tagname) {
             if (tagname === "form" && currentForm) {
-                // Make a deep copy of the form object to pass to the callback
-                const formCopy = {
-                    action: currentForm.action,
-                    data: currentForm.data.map(input => ({ ...input }))
-                };
-                onOpenRegistration(formCopy);
+                // construct a form object
+                const formData = new FormData();
+                currentForm.data.forEach(function (item) {
+                    formData.append(item.name, item.value);
+                });
+                onOpenRegistration({ action: currentForm.action, data: formData });
 
                 currentForm = null;
             }
         }
-    }, { decodeEntities: true })
+    }, { decodeEntities: true });
+
 }

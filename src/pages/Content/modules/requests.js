@@ -4,8 +4,6 @@ export const createRefreshRequest = () => {
 }
 
 export const createRegistrationRequest = (form) => {
-    const url = form.action;
-    const formData = new FormData(form.data);
-    return new Request(url, { "method": "POST", "body": formData });
+    return new Request(form.action, { "method": "POST", "body": form.data });
 
 }

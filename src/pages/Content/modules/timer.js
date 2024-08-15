@@ -28,18 +28,19 @@ export const refreshTimer = () => {
         const interval = determineRefreshInterval();
         console.log(`Refreshing the page in ${interval / 1000} seconds...`);
         refreshInterval = setTimeout(() => {
-            const request = createRefreshRequest()
+            console.log("Refreshing Page")
+            const request = createRefreshRequest();
             fetch(request)
-                .then((res => res.text()))
+                .then((res) => {
+                    return res.text();
+                })
                 .then((html) => {
-                    console.debug("Parsing Page")
                     // check if any registrations are open
                     const registrationIds = registrations.map(reg => reg.id);
-                    registrationParser(
-                        html,
+                    const parser = registrationParser(
                         registrationIds,
                         (form) => {
-                            console.log("Attempting to registrate")
+                            console.log("Attempting to registrate");
                             const request = createRegistrationRequest(form);
                             fetch(request).then((res) => {
                                 console.log("Registered");
@@ -47,7 +48,10 @@ export const refreshTimer = () => {
                             )
                         }
 
-                    )
+                    );
+                    console.debug("Parsing Page");
+                    parser.write(html);
+                    parser.end();
 
                 });
             refreshPage();
