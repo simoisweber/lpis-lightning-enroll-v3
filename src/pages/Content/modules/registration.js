@@ -46,3 +46,7 @@ export const registrationParser = (registrationIds, onOpenRegistration) => {
     }, { decodeEntities: true });
 
 }
+
+export const getIdFromForm = (form) => {
+    return form.data.get("VID");
+}

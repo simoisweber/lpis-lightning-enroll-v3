@@ -1,5 +1,5 @@
 import { createRefreshRequest, createRegistrationRequest } from "./requests";
-import { registrationParser } from "./registration";
+import { registrationParser, getIdFromForm } from "./registration";
 
 export const refreshTimer = () => {
     let registrations = [];
@@ -37,13 +37,19 @@ export const refreshTimer = () => {
                 .then((html) => {
                     // check if any registrations are open
                     const registrationIds = registrations.map(reg => reg.id);
+                    if (registrationIds.length === 0) {
+                        return;
+                    }
                     const parser = registrationParser(
                         registrationIds,
                         (form) => {
-                            console.log("Attempting to registrate");
+                            const course_id = getIdFromForm(form);
+                            console.log("Attempting to registrate for ", course_id);
                             const request = createRegistrationRequest(form);
                             fetch(request).then((res) => {
-                                console.log("Registered");
+                                console.log("Registered for course", course_id);
+                                // update status of task to success
+                                removeRegistration()
                             }
                             )
                         }
@@ -67,9 +73,9 @@ export const refreshTimer = () => {
         refreshPage(); // Update refresh interval
     };
 
-    const removeRegistration = (data) => {
-        registrations = registrations.filter(reg => reg.id !== data.id);
-        console.log("Removed registration from timer:", data);
+    const removeRegistration = (id) => {
+        registrations = registrations.filter(reg => reg.id !== id);
+        console.log("Removed registration from timer:", id);
         refreshPage(); // Update refresh interval
     };
 
