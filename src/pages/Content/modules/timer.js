@@ -49,11 +49,8 @@ export const refreshTimer = () => {
                             fetch(request).then((res) => {
                                 console.log("Registered for course", course_id);
                                 // update status of task to success TODO: check if the request failed
-
-                                removeRegistration(course_id)
-
-                            }
-                            )
+                            })
+                            removeRegistration(course_id);
                         }
 
                     );
