@@ -5,34 +5,50 @@ import { updateRegistrationStatus } from "./registration";
 export const refreshTimer = () => {
     let registrations = [];
     let refreshInterval;
+    let maxLatencyMs = 0;
 
     // Helper function to determine the next refresh interval based on the time remaining to the nearest registration
     const determineRefreshInterval = () => {
         if (registrations.length === 0) return 5 * 60 * 1000; // No registrations, default to 5 minutes
 
-        const timeDifferences = registrations.map(reg => getAbsTimeDifference(reg.registrationDate));
+        const timeDifferences = registrations.map(reg => getTimeDifferenceMs(reg.registrationDate));
 
-        const minTimeDiff = Math.min(...timeDifferences);
-
-        if (minTimeDiff > 10 * 60 * 1000) {
-            return Math.min(5 * 60 * 1000, minTimeDiff - 10 * 60 * 1000); // More than 10 minutes, refresh every 5 minutes
-        } else if (minTimeDiff > 60 * 1000) {
-            return Math.min(60 * 1000, minTimeDiff - 60 * 1000); // Less than 10 minutes, refresh every minute
-        } else {
-            return Math.min(5 * 1000, minTimeDiff); // Less than 1 minute, refresh every 5 seconds
+        // the amount of time until the registration starts
+        const minTimeDiff = Math.min(...timeDifferences) - maxLatencyMs / 2;
+        if (minTimeDiff <= 0) {
+            return 0;
         }
-    };
+
+        // this code should work optimal for latencies below 5 seconds 
+        if (minTimeDiff > 10 * 60 * 1000) {
+            return 5 * 60 * 1000; // More than 10 minutes, refresh every 5 minutes
+        } else if (minTimeDiff > 60 * 1000) {
+            return 30 * 1000    // More than 60 seconds, refresh every 30 seconds
+        } else if (minTimeDiff > 10 * 1000) {
+            return 5 * 1000    // More than 10 seconds, refresh ever 5 seconds
+        } else {
+            return minTimeDiff    // less than 10 seconds
+        }
+    }
 
     // Function to refresh the page at the determined interval
     const planPageRefresh = () => {
         clearTimeout(refreshInterval);
-        const interval = determineRefreshInterval();
+        let interval = determineRefreshInterval();
         console.log(`Refreshing the page in ${interval / 1000} seconds...`);
+
+        // schedule the next refresh
         refreshInterval = setTimeout(() => {
             console.log("Refreshing Page")
             const request = createRefreshRequest();
+            const startTimeMs = performance.now()
             fetch(request)
                 .then((res) => {
+                    const latencyMs = performance.now() - startTimeMs  // calculate latency in Ms
+                    if (latencyMs > maxLatencyMs) {
+                        maxLatencyMs = latencyMs
+                    }
+                    console.log("Request took", latencyMs, "milliseconds")
                     return res.text();
                 })
                 .then((html) => {
@@ -63,7 +79,7 @@ export const refreshTimer = () => {
 
                 });
             planPageRefresh();
-        }, interval);
+        }, Math.max(interval, maxLatencyMs));    // dont refresh too fast
     };
 
     // Initial refresh setup
@@ -90,8 +106,8 @@ export const refreshTimer = () => {
 
 
 // Helper function to calculate the time difference in milliseconds between now and the registration time
-const getAbsTimeDifference = (registrationDate) => {
+const getTimeDifferenceMs = (registrationDate) => {
     const now = new Date();
     const registrationTime = new Date(registrationDate);
-    return Math.abs(registrationTime - now);
+    return registrationTime - now
 };
