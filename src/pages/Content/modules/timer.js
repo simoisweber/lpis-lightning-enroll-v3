@@ -43,9 +43,6 @@ export const refreshTimer = () => {
                     const parser = registrationParser(
                         registrationIds,
                         (form) => {
-                            for (const [key, value] of Object.entries(form.data)) {
-                                console.debug(`${key}: ${value}`);
-                            }
                             const course_id = getIdFromForm(form);
                             console.log("Attempting to registrate for ", course_id);
                             const request = createRegistrationRequest(form);

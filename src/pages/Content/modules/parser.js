@@ -19,7 +19,6 @@ export const registrationParser = (registrationIds, onOpenRegistration) => {
                 } else if (attributes.name === "VID" && !registrationIds.includes(attributes.value)) {
                     console.debug("Not registrating for ", attributes.value)
                 } else {
-                    console.debug("Adding ", attributes.name, attributes.value);
                     currentForm.data.push({
                         name: attributes.name,
                         value: attributes.value
