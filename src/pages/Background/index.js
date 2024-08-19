@@ -5,9 +5,28 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             sendResponse({ success: true })
         });
     } else if (msg.type === "removeRegistration") {
-        console.log("Removing registration", msg.data);
-        chrome.storage.session.remove(msg.data.id).then(() => {
+        console.log("Removing registration", msg.id);
+        chrome.storage.session.remove(msg.id).then(() => {
             sendResponse({ success: true })
+        });
+    } else if (msg.type === "updateRegistrationStatus") {
+        console.log("Updating registration status: ")
+        // Retrieve the existing registration
+        chrome.storage.session.get(msg.id).then((result) => {
+            let registration = result[msg.id];
+
+            if (registration) {
+                // Update the status
+                registration.status = msg.newStatus;
+
+                // Save the updated registration
+                chrome.storage.session.set({ [msg.id]: registration }).then(() => {
+                    sendResponse({ success: true });
+                });
+            } else {
+                // If registration not found
+                sendResponse({ success: false, error: "Registration not found" });
+            }
         });
     }
     return true;

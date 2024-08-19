@@ -6,7 +6,7 @@ const TaskList = ({ tasks }) => {
     return (
         <div className="task-list">
             {tasks.map(task => (
-                <Task id={task.id} tutors={task.tutors} subject={task.subject} registrationDate={task.registrationDate} />
+                <Task id={task.id} tutors={task.tutors} subject={task.subject} registrationDate={task.registrationDate} status={task.status} />
             ))}
         </div>
     );

@@ -5,9 +5,18 @@ export const addRegistration = (data) => {
     })
 }
 
-export const removeRegistration = (data) => {
+export const removeRegistration = (id) => {
     chrome.runtime.sendMessage({
         type: "removeRegistration",
-        data: data
+        id: id
     })
+}
+
+export const updateRegistrationStatus = (id, status) => {
+    chrome.runtime.sendMessage({
+        type: "updateRegistrationStatus",
+        id: id,
+        status: status
+    })
+
 }

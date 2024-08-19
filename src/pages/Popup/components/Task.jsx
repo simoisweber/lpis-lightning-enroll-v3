@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './Task.css';
 
-const Task = ({ id, tutors, subject, registrationDate }) => {
+const Task = ({ id, tutors, subject, registrationDate, status }) => {
     const [timeRemaining, setTimeRemaining] = useState('');
     const [isWarning, setIsWarning] = useState(false);
 
@@ -34,7 +34,7 @@ const Task = ({ id, tutors, subject, registrationDate }) => {
     }, [registrationDate]);
 
     return (
-        <div className="task">
+        <div className={`task ${status}`}>
             <div className='task-description'>
                 <div className="task-name">{tutors}</div>
                 <div className='task-subject'>{subject}</div>

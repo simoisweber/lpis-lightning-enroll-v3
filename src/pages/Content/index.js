@@ -27,7 +27,7 @@ if (table) {
                     timer.add(data);
                 },
                 () => {
-                    timer.remove(data);
+                    timer.remove(data.id);
                     removeRegistration(data.id);
                 }
             )

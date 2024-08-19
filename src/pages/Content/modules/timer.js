@@ -23,7 +23,7 @@ export const refreshTimer = () => {
     };
 
     // Function to refresh the page at the determined interval
-    const refreshPage = () => {
+    const planPageRefresh = () => {
         clearTimeout(refreshInterval);
         const interval = determineRefreshInterval();
         console.log(`Refreshing the page in ${interval / 1000} seconds...`);
@@ -43,13 +43,16 @@ export const refreshTimer = () => {
                     const parser = registrationParser(
                         registrationIds,
                         (form) => {
+                            console.debug(form)
                             const course_id = getIdFromForm(form);
                             console.log("Attempting to registrate for ", course_id);
                             const request = createRegistrationRequest(form);
                             fetch(request).then((res) => {
                                 console.log("Registered for course", course_id);
-                                // update status of task to success
+                                // update status of task to success TODO: check if the request failed
+
                                 removeRegistration(course_id)
+
                             }
                             )
                         }
@@ -60,23 +63,23 @@ export const refreshTimer = () => {
                     parser.end();
 
                 });
-            refreshPage();
+            planPageRefresh();
         }, interval);
     };
 
     // Initial refresh setup
-    refreshPage();
+    planPageRefresh();
 
     const addRegistration = (data) => {
         registrations.push(data);
         console.log("Added registration to timer:", data);
-        refreshPage(); // Update refresh interval
+        planPageRefresh(); // Update refresh interval
     };
 
     const removeRegistration = (id) => {
         registrations = registrations.filter(reg => reg.id !== id);
         console.log("Removed registration from timer:", id);
-        refreshPage(); // Update refresh interval
+        planPageRefresh(); // Update refresh interval
     };
 
     // Return an object with the public methods
