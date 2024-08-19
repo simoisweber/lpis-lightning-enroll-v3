@@ -1,5 +1,6 @@
 import { createRefreshRequest, createRegistrationRequest } from "./requests";
 import { registrationParser, getIdFromForm } from "./parser";
+import { updateRegistrationStatus } from "./registration";
 
 export const refreshTimer = () => {
     let registrations = [];
@@ -49,6 +50,8 @@ export const refreshTimer = () => {
                             fetch(request).then((res) => {
                                 console.log("Registered for course", course_id);
                                 // update status of task to success TODO: check if the request failed
+                                updateRegistrationStatus(course_id, "success")
+
                             })
                             removeRegistration(course_id);
                         }

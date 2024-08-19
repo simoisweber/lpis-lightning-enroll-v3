@@ -10,14 +10,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             sendResponse({ success: true })
         });
     } else if (msg.type === "updateRegistrationStatus") {
-        console.log("Updating registration status: ")
+        console.log("Updating registration status: ", msg.status)
         // Retrieve the existing registration
         chrome.storage.session.get(msg.id).then((result) => {
             let registration = result[msg.id];
 
             if (registration) {
                 // Update the status
-                registration.status = msg.newStatus;
+                registration.status = msg.status;
 
                 // Save the updated registration
                 chrome.storage.session.set({ [msg.id]: registration }).then(() => {
