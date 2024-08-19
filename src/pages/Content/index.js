@@ -1,6 +1,6 @@
 import { createAddRemoveButton } from "./modules/button"
 import { findTable, getRows, parseRow } from "./modules/parser";
-import { addRegistration, removeRegistration } from "./modules/scheduleRegistration";
+import { addRegistration, removeRegistration } from "./modules/registration";
 import { refreshTimer } from "./modules/timer";
 
 console.log('Injecting Content Script');

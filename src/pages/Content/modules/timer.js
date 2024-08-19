@@ -1,5 +1,5 @@
 import { createRefreshRequest, createRegistrationRequest } from "./requests";
-import { registrationParser, getIdFromForm } from "./registration";
+import { registrationParser, getIdFromForm } from "./parser";
 
 export const refreshTimer = () => {
     let registrations = [];
@@ -43,7 +43,9 @@ export const refreshTimer = () => {
                     const parser = registrationParser(
                         registrationIds,
                         (form) => {
-                            console.debug(form)
+                            for (const [key, value] of Object.entries(form.data)) {
+                                console.debug(`${key}: ${value}`);
+                            }
                             const course_id = getIdFromForm(form);
                             console.log("Attempting to registrate for ", course_id);
                             const request = createRegistrationRequest(form);
