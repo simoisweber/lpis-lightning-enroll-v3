@@ -22,11 +22,6 @@
     letter-spacing: -0.05em;
 }
 
-.settings {
-    font-size: 1.8em;
-    cursor: pointer;
-}
-
 .container {
     display: flex;
     align-items: center;
