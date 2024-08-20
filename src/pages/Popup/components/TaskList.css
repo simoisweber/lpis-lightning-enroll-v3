@@ -6,6 +6,14 @@
     /* Enable vertical scrolling */
 }
 
+.task-list-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 200px;
+}
+
 .task-list::-webkit-scrollbar {
     width: 8px;
 }
