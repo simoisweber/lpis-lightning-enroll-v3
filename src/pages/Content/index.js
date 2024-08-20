@@ -38,16 +38,10 @@ if (table) {
 
     // remove all running tasks before leaving page
     window.addEventListener('beforeunload', (event) => {
-        var entries = performance.getEntriesByType("reload");
-
-        if (performance.getEntriesByType("rel") === performance.navigation.TYPE_RELOAD) {
-            // This is a page refresh, so we don't want to execute the code
-            return;
-        }
         for (let i = 0; i < rows.length; i++) {
             const row = rows[i];
             const data = parseRow(row);
-            removeRegistration(data);
+            removeRegistration(data.id);
         }
     });
 }
