@@ -49,6 +49,10 @@ export const refreshTimer = () => {
                         maxLatencyMs = latencyMs
                     }
                     console.log("Request took", latencyMs, "milliseconds")
+                    chrome.runtime.sendMessage({
+                        type: "updateLatency",
+                        latencyMs: Math.round(latencyMs)
+                    })
                     return res.text();
                 })
                 .then((html) => {

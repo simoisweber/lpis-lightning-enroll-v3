@@ -3,11 +3,15 @@ import GaugeChart from './GaugeChart';
 import './Stats.css';
 
 const Stats = ({ latency }) => {
+    let latencyStr = "-";
+    if (latency) {
+        latencyStr = latency;
+    }
     return (
         <div className="stats-container">
             <div className="stats-info">
                 <p>
-                    <span className="bold">Latenz(ms):</span> {latency}
+                    <span className="bold">Latenz(ms):</span> {latencyStr}
                 </p>
                 <p>
                     <span className="bold">Erfolgschance(%):</span> -

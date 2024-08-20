@@ -28,6 +28,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
                 sendResponse({ success: false, error: "Registration not found" });
             }
         });
+    } else if (msg.type === "updateLatency") {
+        chrome.storage.session.set({ "latencyMs": msg.latencyMs })
     }
     return true;
 })

@@ -8,6 +8,7 @@ import Section from './components/Section';
 const Popup = () => {
   // State to store tasks
   const [tasks, setTasks] = useState([]);
+  const [latency, setLatency] = useState([])
 
   // useEffect to fetch tasks from chrome.storage.session
   useEffect(() => {
@@ -17,7 +18,13 @@ const Popup = () => {
         chrome.storage.session.get(null, resolve); // Get all items
       });
 
-      // Assuming the result contains the tasks directly
+      var latencyMs = null
+      if (result["latencyMs"]) {
+        latencyMs = result["latencyMs"];
+        delete result["latencyMs"]
+      }
+      setLatency(latencyMs);
+
       const taskArray = Object.values(result); // Extract values from the result object
       setTasks(taskArray || []);
     };
@@ -29,7 +36,7 @@ const Popup = () => {
     <div className="App">
       <TopBar></TopBar>
       <Section title={"Performance"}>
-        <Stats latency={500}></Stats>
+        <Stats latency={latency}></Stats>
       </Section>
       <Section title={"Anmeldungen"}>
         <TaskList tasks={tasks} />
