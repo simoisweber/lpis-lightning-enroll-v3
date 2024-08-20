@@ -13,11 +13,8 @@ export const registrationParser = (registrationIds, onOpenRegistration) => {
                 }
             } else if (tagname === "input" && currentForm) {
                 // means that this registration was not open
-                if (attributes.name === "DISABLED") {
+                if (attributes.name === "DISABLED" || (attributes.name === "VID" && !registrationIds.includes(attributes.value))) {
                     currentForm = null;
-                    console.debug("Registration is not open");
-                } else if (attributes.name === "VID" && !registrationIds.includes(attributes.value)) {
-                    console.debug("Not registrating for ", attributes.value)
                 } else {
                     currentForm.data.push({
                         name: attributes.name,
