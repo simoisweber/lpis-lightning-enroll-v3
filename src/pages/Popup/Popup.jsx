@@ -51,11 +51,11 @@ const Popup = () => {
   return (
     <div className="App">
       <TopBar />
-      <Section title={"Performance"}>
-        <Stats latency={latency} />
-      </Section>
       <Section title={"Anmeldungen"}>
         <TaskList tasks={tasks} />
+      </Section>
+      <Section title={"Performance"}>
+        <Stats latency={latency} />
       </Section>
     </div>
   );
