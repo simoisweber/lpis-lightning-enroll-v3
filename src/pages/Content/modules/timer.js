@@ -5,7 +5,7 @@ import { updateRegistrationStatus } from "./registration";
 export const refreshTimer = () => {
     let registrations = [];
     let refreshInterval;
-    let maxLatencyMs = 0;
+    let latencyMs = 500;
 
     // Helper function to determine the next refresh interval based on the time remaining to the nearest registration
     const determineRefreshInterval = () => {
@@ -14,7 +14,7 @@ export const refreshTimer = () => {
         const timeDifferences = registrations.map(reg => getTimeDifferenceMs(reg.registrationDate));
 
         // the amount of time until the registration starts
-        const minTimeDiff = Math.min(...timeDifferences) - maxLatencyMs / 2;
+        const minTimeDiff = Math.min(...timeDifferences);
         if (minTimeDiff <= 0) {
             return 0;
         }
@@ -44,10 +44,7 @@ export const refreshTimer = () => {
             const startTimeMs = performance.now()
             fetch(request)
                 .then((res) => {
-                    const latencyMs = performance.now() - startTimeMs  // calculate latency in Ms
-                    if (latencyMs > maxLatencyMs) {
-                        maxLatencyMs = latencyMs
-                    }
+                    latencyMs = performance.now() - startTimeMs  // calculate latency in Ms
                     console.log("Request took", latencyMs, "milliseconds")
                     chrome.runtime.sendMessage({
                         type: "updateLatency",
@@ -83,7 +80,7 @@ export const refreshTimer = () => {
 
                 });
             planPageRefresh();
-        }, Math.max(interval, maxLatencyMs));    // dont refresh too fast
+        }, Math.max(interval, latencyMs));    // dont refresh too fast
     };
 
     // Initial refresh setup
