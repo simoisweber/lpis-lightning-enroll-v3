@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import TopBar from './components/TopBar';
 import TaskList from './components/TaskList';
+import Stats from './components/Stats';
 import './Popup.css';
+import TopBar from './components/TopBar';
+import Section from './components/Section';
 
 const Popup = () => {
   // State to store tasks
@@ -25,8 +27,13 @@ const Popup = () => {
 
   return (
     <div className="App">
-      <TopBar />
-      <TaskList tasks={tasks} />
+      <TopBar></TopBar>
+      <Section title={"Performance"}>
+        <Stats latency={500}></Stats>
+      </Section>
+      <Section title={"Anmeldungen"}>
+        <TaskList tasks={tasks} />
+      </Section>
     </div>
   );
 };

@@ -4,15 +4,13 @@
     align-items: center;
     background-color: white;
     color: black;
-    padding: 10px 20px;
-    margin-bottom: 15px;
-    border-bottom: 1px solid rgb(200, 200, 200);
+    padding: 10px;
 }
 
 .top-bar img {
-    width: 24px;
+    width: 32px;
     /* Reduce icon size */
-    height: 24px;
+    height: 32px;
     /* Maintain aspect ratio */
     margin-right: 10px;
     /* Space between icon and text */
@@ -20,12 +18,12 @@
 
 .top-bar h3 {
     font-size: 1.2em;
-    /* Reduce font size */
-    margin: 0;
+    margin: 0px;
+    letter-spacing: -0.05em;
 }
 
 .settings {
-    font-size: 1.5em;
+    font-size: 1.8em;
     cursor: pointer;
 }
 

@@ -7,7 +7,7 @@ const TopBar = () => {
         <div className="top-bar">
             <div className="container">
                 <img src={icon} alt='Icon'></img>
-                <h3>Anmeldungen</h3>
+                <h3>LPIS Lightning Enroll</h3>
             </div>
             <div className="settings">⚙️</div>
         </div>
