@@ -5,12 +5,12 @@ import { updateRegistrationStatus } from "./registration";
 export const refreshTimer = () => {
     let registrations = [];
     let refreshInterval;
+    // used to avoid too fast refresh rates. now - since we only send one request its kind of useless but this value is also reported to the frontend so we keep it
     let latencyMs = 500;
 
     // Helper function to determine the next refresh interval based on the time remaining to the nearest registration
     const determineRefreshInterval = () => {
-        if (registrations.length === 0) return 5 * 60 * 1000; // No registrations, default to 5 minutes
-
+        // only works if there is at least one running registration
         const timeDifferences = registrations.map(reg => getTimeDifferenceMs(reg.registrationDate));
 
         // the amount of time until the registration starts
@@ -18,22 +18,15 @@ export const refreshTimer = () => {
         if (minTimeDiff <= 0) {
             return 0;
         }
-
-        // this code should work optimal for latencies below 5 seconds 
-        if (minTimeDiff > 10 * 60 * 1000) {
-            return 5 * 60 * 1000; // More than 10 minutes, refresh every 5 minutes
-        } else if (minTimeDiff > 60 * 1000) {
-            return 30 * 1000    // More than 60 seconds, refresh every 30 seconds
-        } else if (minTimeDiff > 10 * 1000) {
-            return 5 * 1000    // More than 10 seconds, refresh ever 5 seconds
-        } else {
-            return minTimeDiff    // less than 10 seconds
-        }
+        return minTimeDiff;
     }
 
     // Function to refresh the page at the determined interval
     const planPageRefresh = () => {
         clearTimeout(refreshInterval);
+        if (registrations.length == 0) {
+            return;
+        }
         let interval = determineRefreshInterval();
         console.log(`Refreshing the page in ${interval / 1000} seconds...`);
 
@@ -69,7 +62,7 @@ export const refreshTimer = () => {
                                 // update status of task to success TODO: check if the request failed
                                 updateRegistrationStatus(course_id, "success")
 
-                            })
+                            });
                             removeRegistration(course_id);
                         }
 
@@ -77,9 +70,8 @@ export const refreshTimer = () => {
                     console.debug("Parsing Page");
                     parser.write(html);
                     parser.end();
-
+                    planPageRefresh();
                 });
-            planPageRefresh();
         }, Math.max(interval, latencyMs));    // dont refresh too fast
     };
 
