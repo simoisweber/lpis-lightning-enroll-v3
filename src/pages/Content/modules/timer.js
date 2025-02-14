@@ -5,8 +5,6 @@ import { updateRegistrationStatus } from "./registration";
 export const refreshTimer = () => {
     let registrations = [];
     let refreshInterval;
-    // used to avoid too fast refresh rates. now - since we only send one request its kind of useless but this value is also reported to the frontend so we keep it
-    let latencyMs = 500;
 
     // Helper function to determine the next refresh interval based on the time remaining to the nearest registration
     const determineRefreshInterval = () => {
@@ -34,15 +32,11 @@ export const refreshTimer = () => {
         refreshInterval = setTimeout(() => {
             console.log("Refreshing Page")
             const request = createRefreshRequest();
-            const startTimeMs = performance.now()
+            const startTimeRefresh = performance.now()
             fetch(request)
                 .then((res) => {
-                    latencyMs = performance.now() - startTimeMs  // calculate latency in Ms
-                    console.log("Request took", latencyMs, "milliseconds")
-                    chrome.runtime.sendMessage({
-                        type: "updateLatency",
-                        latencyMs: Math.round(latencyMs)
-                    })
+                    let refreshLatency = performance.now() - startTimeRefresh  // calculate latency in Ms
+                    console.log("Refresh request took", refreshLatency, "milliseconds")
                     return res.text();
                 })
                 .then((html) => {
@@ -57,8 +51,12 @@ export const refreshTimer = () => {
                             const course_id = getIdFromForm(form);
                             console.log("Attempting to registrate for ", course_id);
                             const request = createRegistrationRequest(form);
+                            const startTimeRegistration = performance.now();
                             fetch(request).then((res) => {
-                                console.log("Registered for course", course_id);
+                                let registrationLatency = performance.now() - startTimeRegistration;
+                                let totalLatency = performance.now() - startTimeRefresh;
+                                console.log("Registration Request for course %d took %d milliseconds", course_id, registrationLatency);
+                                console.log("Total registration process for course %d took %d milliseconds", course_id, totalLatency);
                                 // update status of task to success TODO: check if the request failed
                                 updateRegistrationStatus(course_id, "success")
 
@@ -72,10 +70,11 @@ export const refreshTimer = () => {
                     parser.end();
                     planPageRefresh();
                 });
-        }, Math.max(interval, latencyMs));    // dont refresh too fast
+        }, interval);
     };
 
-    // Initial refresh setup
+    // Initial refresh setup. I don't think this call is necessary anymore since at this point in time registration will be empty
+    // but it does not hurt either
     planPageRefresh();
 
     const addRegistration = (data) => {
