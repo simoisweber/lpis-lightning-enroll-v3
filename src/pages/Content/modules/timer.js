@@ -1,6 +1,6 @@
 import { createRefreshRequest, createRegistrationRequest } from "./requests";
 import { registrationParser, getIdFromForm } from "./parser";
-import { updateRegistrationStatus } from "./registration";
+import { updateRegistrationStatus, storeRegistrationData } from "./registration";
 
 export const refreshTimer = () => {
     let registrations = [];
@@ -32,11 +32,25 @@ export const refreshTimer = () => {
         refreshInterval = setTimeout(() => {
             console.log("Refreshing Page")
             const request = createRefreshRequest();
-            const startTimeRefresh = performance.now()
+            let refreshRequestData = {
+                url: null,
+                start: Date.now(),
+                end: null,
+                status: null,
+                statusText: null,
+                redirected: null
+
+            }
+
             fetch(request)
                 .then((res) => {
-                    let refreshLatency = performance.now() - startTimeRefresh  // calculate latency in Ms
-                    console.log("Refresh request took", refreshLatency, "milliseconds")
+                    refreshRequestData.url = res.url;
+                    refreshRequestData.end = Date.now();
+                    refreshRequestData.status = res.status;
+                    refreshRequestData.statusText = res.statusText;
+                    refreshRequestData.redirected = res.redirected;
+
+                    console.log("Refresh request took", refreshRequestData.end - refreshRequestData.start, "milliseconds")
                     return res.text();
                 })
                 .then((html) => {
@@ -51,14 +65,30 @@ export const refreshTimer = () => {
                             const course_id = getIdFromForm(form);
                             console.log("Attempting to registrate for ", course_id);
                             const request = createRegistrationRequest(form);
-                            const startTimeRegistration = performance.now();
+
+                            let registrationRequestData = {
+                                requestUrl: request.url,
+                                responseUrl: null,
+                                start: Date.now(),
+                                end: null,
+                                status: null,
+                                statusText: null,
+                                redirected: null
+
+                            }
+
                             fetch(request).then((res) => {
-                                let registrationLatency = performance.now() - startTimeRegistration;
-                                let totalLatency = performance.now() - startTimeRefresh;
-                                console.log("Registration Request for course %d took %d milliseconds", course_id, registrationLatency);
-                                console.log("Total registration process for course %d took %d milliseconds", course_id, totalLatency);
+                                registrationRequestData.responseUrl = res.url;
+                                registrationRequestData.end = Date.now();
+                                registrationRequestData.status = res.status;
+                                registrationRequestData.statusText = res.statusText;
+                                registrationRequestData.redirected = res.redirected;
+
+                                console.log("Registration Request for course %d took %d milliseconds", course_id, registrationRequestData.end - registrationRequestData.start);
+                                console.log("Total registration process for course %d took %d milliseconds", course_id, refreshRequestData.end - refreshRequestData.start);
                                 // update status of task to success TODO: check if the request failed
                                 updateRegistrationStatus(course_id, "success")
+                                storeRegistrationData(course_id, refreshRequestData, registrationRequestData)
 
                             });
                             removeRegistration(course_id);

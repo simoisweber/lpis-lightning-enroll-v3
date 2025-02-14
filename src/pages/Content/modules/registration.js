@@ -20,3 +20,14 @@ export const updateRegistrationStatus = (id, status) => {
     })
 
 }
+
+export const storeRegistrationData = (id, refreshRequestData, registrationRequestData) => {
+    chrome.runtime.sendMessage({
+        type: "storeRegistrationData",
+        data: {
+            id: id,
+            refreshRequestData: refreshRequestData,
+            registrationRequestData: registrationRequestData
+        }
+    })
+}

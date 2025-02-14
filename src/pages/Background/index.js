@@ -9,6 +9,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         chrome.storage.session.remove(msg.id).then(() => {
             sendResponse({ success: true })
         });
+
     } else if (msg.type === "updateRegistrationStatus") {
         console.log("Updating registration status: ", msg.status)
         // Retrieve the existing registration
@@ -28,8 +29,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
                 sendResponse({ success: false, error: "Registration not found" });
             }
         });
-    } else if (msg.type === "updateLatency") {
-        chrome.storage.session.set({ "latencyMs": msg.latencyMs })
+        // log data from registration attempts
+    } else if (msg.type === "storeRegistrationData") {
+        console.log("Storing data")
+        chrome.storage.local.get(["registrations"], (data) => {
+            let registrations = data.registrations || [];
+            registrations.push(msg.data);
+            chrome.storage.local.set({ registrations });
+        });
     }
     return true;
 })
